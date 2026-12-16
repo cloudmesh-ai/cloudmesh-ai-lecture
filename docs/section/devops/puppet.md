@@ -4,6 +4,7 @@
 
 !!! info "Learning Objectives"
     By the end of this chapter, participants will be able to:
+
     - Define configuration management and its role in Infrastructure as Code (IaC).
     - Compare Puppet's "pull-based" architecture with Ansible's "push-based" approach.
     - Understand the Puppet Master-Agent workflow, including Manifests and Catalogs.
@@ -28,6 +29,7 @@ Managing a handful of servers is easy; managing ten thousand is a different chal
 One of the most significant differences between Puppet and tools like Ansible is how they communicate with target nodes.
 
 #### Push vs. Pull Configuration
+
 - **Push Model (e.g., Ansible)**: A central server "pushes" configurations to the nodes via SSH. The nodes are passive until the server tells them to do something.
 - **Pull Model (e.g., Puppet)**: Each node runs a **Puppet Agent** that "pulls" its configuration from the central **Puppet Master** at regular intervals.
 
@@ -54,6 +56,7 @@ Figure 2: Push-Pull Configuration
 Puppet operates through a structured cycle that ensures security and consistency.
 
 #### The Lifecycle of a Configuration
+
 1. **Fact Collection**: The Puppet Agent uses a tool called **Facter** to collect system "Facts" (IP address, OS version, hardware details) and sends them to the Master.
 2. **Catalog Compilation**: The Master uses these facts and the defined **Manifests** (code) to compile a **Catalog**—a specific list of resources the agent must manage.
 3. **Configuration Application**: The Master sends the Catalog to the Agent. The Agent applies the changes locally to reach the desired state.
@@ -68,6 +71,7 @@ Figure 3: Master and worker Architecture
 Figure 4: Master worker Workflow
 
 #### Security via SSL
+
 Because the Master sends critical configuration data, all communication between the Master and Agent is encrypted using SSL certificates. The agent must be "signed" by the Master before it can receive its catalog.
 
 ![Master worker SSL Workflow](images/master-worker-connection.jpg)
@@ -79,6 +83,7 @@ Figure 5: Master worker SSL Workflow
 Unlike procedural scripts that list how to do something, Puppet uses a **Declarative Domain Specific Language (DSL)** to describe what the system should look like.
 
 #### The Resource Model
+
 The fundamental unit of configuration in Puppet is the **Resource**. A resource is defined by its type, a unique title, and a set of attributes.
 
 ```puppet
@@ -129,7 +134,9 @@ This command tells Puppet to read the `site.pp` file and immediately implement t
 Puppet is available in two primary versions: **Open Source Puppet** and **Puppet Enterprise (PE)**.
 
 #### Installation Types in Puppet Enterprise
+
 Depending on the size of the organization, PE can be installed in two ways:
+
 1. **Monolithic Installation**: The Puppet Master, PuppetDB, and the Console are all installed on a single node.
     - **Pros**: Easy to install, simple to troubleshoot.
     - **Scale**: Supports up to 20,000 managed nodes.
@@ -139,7 +146,9 @@ Depending on the size of the organization, PE can be installed in two ways:
     - **Best For**: Large-scale enterprises with more than 20,000 nodes.
 
 #### Configuring the Environment
+
 The primary configuration for Puppet is handled in the `puppet.conf` file. Key settings include:
+
 - `certname`: The unique identifier for the node.
 - `server`: The hostname of the Puppet Master.
 - `runinterval`: How often the agent polls the master (e.g., `4h` for every four hours).

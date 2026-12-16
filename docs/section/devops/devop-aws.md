@@ -1,6 +1,7 @@
 # Leveraging AWS for DevOps
 
 !!! info "Learning Objectives"
+
     - Identify the key AWS services that support CI/CD workflows.
     - Understand the role of the AWS CodeSuite in automating application delivery.
     - Distinguish between different AWS infrastructure automation tools.
@@ -43,6 +44,7 @@ A DevOps pipeline is incomplete without a feedback loop. AWS provides tools to e
 ### Amazon CloudWatch
 
 CloudWatch is the central nervous system for monitoring. It:
+
 - **Collects Metrics**: Tracks CPU usage, disk I/O, and custom application metrics.
 - **Centralizes Logs**: Gathers logs from all EC2 instances and Lambda functions into one searchable place.
 - **Sets Alarms**: Triggers notifications or automatic scaling actions when a threshold is met (e.g., "Scale up if CPU > 70%").
@@ -52,23 +54,29 @@ CloudWatch is the central nervous system for monitoring. It:
 While CloudWatch tells you *that* a system is slow, X-Ray tells you *where* it is slow. X-Ray provides distributed tracing, allowing you to follow a single request as it travels through multiple microservices, helping you pinpoint the exact bottleneck in a complex architecture.
 
 ## Self-Assessment
-Test your knowledge by expanding the questions below.
-Test your knowledge by expanding the questions below.
 
 ??? question "What is the difference between CodeBuild and CodeDeploy?"
-    **CodeBuild** is a managed build service that compiles source code, runs tests, and produces deployable artifacts (like Docker images) without the need to manage build servers. **CodeDeploy** is a deployment service that automates the rollout of those artifacts to compute services like EC2, AWS Lambda, or Amazon ECS, supporting strategies like Blue/Green deployments to ensure zero downtime.
+
+    * **CodeBuild** is a managed build service that compiles source code, runs tests, and produces deployable artifacts (like Docker images) without the need to manage build servers. 
+    
+    * **CodeDeploy** is a deployment service that automates the rollout of those artifacts to compute services like EC2, AWS Lambda, or Amazon ECS, supporting strategies like Blue/Green deployments to ensure zero downtime.
 
 ??? question "How does CodePipeline orchestrate a CI/CD workflow?"
     **CodePipeline** acts as the orchestration \"glue\" that connects the various stages of the software delivery lifecycle. It monitors the source control for changes, triggers the build process in CodeBuild, and coordinates the movement of verified artifacts through testing and eventually into production via CodeDeploy.
 
 ??? question "What is the difference between CloudFormation (provisioning) and OpsWorks (configuration)?"
-    **CloudFormation** is used for *provisioning* infrastructure; it uses templates to create and manage a stack of AWS resources (e.g., VPCs, S3 buckets, EC2 instances). **OpsWorks** is used for *configuration management*; it uses Chef or Puppet to manage the internal state of those servers, such as installing software packages and configuring OS settings.
+
+    * **CloudFormation** is used for *provisioning* infrastructure; it uses templates to create and manage a stack of AWS resources (e.g., VPCs, S3 buckets, EC2 instances). 
+    
+    * **OpsWorks** is used for *configuration management*; it uses Chef or Puppet to manage the internal state of those servers, such as installing software packages and configuring OS settings.
 
 ??? question "When should I use CloudWatch versus AWS X-Ray?"
-    Use **CloudWatch** for general monitoring and alerting; it collects metrics (CPU, memory), centralizes logs, and triggers alarms when thresholds are exceeded. Use **AWS X-Ray** for distributed tracing; it allows you to follow a single request across multiple microservices to pinpoint the exact location of a performance bottleneck or failure.
+    
+    * Use **CloudWatch** for general monitoring and alerting; it collects metrics (CPU, memory), centralizes logs, and triggers alarms when thresholds are exceeded. 
+    * Use **AWS X-Ray** for distributed tracing; it allows you to follow a single request across multiple microservices to pinpoint the exact location of a performance bottleneck or failure.
 
 ??? question "What is the 'NoOps' benefit of AWS Lambda?"
-    AWS Lambda enables a \"NoOps\" (No Operations) model because it is a serverless platform. AWS handles all the underlying infrastructure management, including server provisioning, patching, scaling, and high availability. Developers only need to upload their code as functions, removing the operational burden of managing servers.
+    AWS Lambda enables a "NoOps" (No Operations) model because it is a serverless platform. AWS handles all the underlying infrastructure management, including server provisioning, patching, scaling, and high availability. Developers only need to upload their code as functions, removing the operational burden of managing servers.
 
 ---
 

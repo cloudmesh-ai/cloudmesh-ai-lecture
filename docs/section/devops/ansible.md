@@ -1,8 +1,7 @@
 # Automating Infrastructure with Ansible
 
-## Learning Objectives
-
 !!! info "Learning Objectives"
+
     - Compare the roles of Ansible, Docker, and Kubernetes in a modern DevOps stack.
     - Identify specific scenarios where Ansible is essential even in containerized environments.
     - Understand the concept of "bootstrapping" infrastructure.
@@ -46,7 +45,9 @@ To understand why you might need all three, consider their primary roles:
     Containers abstract the application from the OS, but they do not abstract the hardware or the VM from the cloud provider. Someone still has to install the OS, configure the firewall, set up the container runtime (like containerd), and join the node to the Kubernetes cluster. This "bootstrapping" phase is where Ansible excels.
 
 #### When Ansible is Essential
+
 Even in a "Kubernetes-first" world, Ansible is critical for the following tasks:
+
 - **Provisioning and Bootstrapping Nodes**: Setting up raw virtual machines on AWS, GCP, or Azure. This includes installing OS dependencies, security hardening, and preparing the machine to join a K8s cluster.
 - **Managing Non-Containerized Infrastructure**: Not everything can be a container. You still need to configure physical load balancers, external database clusters, storage arrays, or corporate monitoring agents that must run directly on the host OS.
 - **Day-2 Infrastructure Operations**: Automating critical OS-level tasks such as kernel updates, disk partitioning, or managing SSH access and user accounts across your cluster nodes.
@@ -54,6 +55,7 @@ Even in a "Kubernetes-first" world, Ansible is critical for the following tasks:
 
 #### When You Can Skip Ansible
 You may find that you do not need Ansible if your environment fits these criteria:
+
 1. **Fully Managed Kubernetes**: If you use AWS EKS, Google GKE, or Azure AKS, the cloud provider manages the underlying worker nodes for you.
 2. **Pure Immutable Infrastructure**: If you use Terraform to create "Golden Images" (via Packer) that already have everything installed.
 3. **Pure GitOps**: If you use ArgoCD or Flux to manage everything inside the cluster.
@@ -61,6 +63,7 @@ You may find that you do not need Ansible if your environment fits these criteri
 ### Core Capabilities of Ansible
 
 Ansible is versatile and can be used across the entire software delivery lifecycle:
+
 - **Provisioning**: Setting up the base virtual machines or cloud instances.
 - **Configuration Management**: Changing the state of the OS, installing packages, and implementing security policies.
 - **Service Management**: Starting, stopping, or restarting services and managing system updates.
@@ -136,12 +139,15 @@ The following playbook (`webserver.yml`) ensures Nginx is installed, a custom in
 ### Getting Started with Ansible
 
 #### Prerequisites
+
 To follow the examples in this chapter, you will need:
+
 - An Ubuntu virtual machine.
 - Ability to install software via `apt-get`.
 - SSH credentials and the ability to log in without manual password entry (using SSH keys).
 
 #### Installation and Setup
+
 First, update your local package index and install Ansible:
 
 ```bash
@@ -157,6 +163,7 @@ cd ansible-apache
 ```
 
 #### Managing Target Hosts (The Inventory)
+
 Ansible needs to know which servers it is managing via an **Inventory** file. For project-specific work, create a local `hosts.txt` file:
 
 ```ini
@@ -171,6 +178,7 @@ Replace `<server_ip>` and `<server_username>` with your actual VM details. By gr
 An Ansible **Playbook** is a YAML file that describes the desired state of your systems.
 
 #### Example: Installing Apache
+
 Create a file named `apache.yml`. This playbook ensures that the Apache2 web server is installed and the package cache is updated.
 
 ```yaml
@@ -233,6 +241,7 @@ For more complex services, you may need to perform multiple steps, such as impor
 ```
 
 #### Understanding the "Handled" Logic
+
 In a real-world scenario, you might want to restart a service only if a configuration file was changed. This is where **Handlers** come in. A handler is a special task that only runs when "notified" by another task.
 
 ```yaml
@@ -255,7 +264,9 @@ In a real-world scenario, you might want to restart a service only if a configur
 As playbooks grow in complexity, **Ansible Roles** provide a standardized way to bundle tasks, handlers, variables, and files into a reusable directory structure.
 
 #### The Anatomy of a Role
+
 A role is organized into specific folders:
+
 - `tasks/main.yml`: The primary list of tasks.
 - `handlers/main.yml`: Handlers that can be notified by tasks.
 - `vars/main.yml`: High-priority variables.
@@ -264,11 +275,13 @@ A role is organized into specific folders:
 - `files/`: Static files to be copied to target nodes.
 
 #### Why Use Roles?
+
 - **Organization**: Separates the logic of a service from the deployment.
 - **Shareability**: Roles can be shared publicly via **Ansible Galaxy**.
 - **Reusability**: Apply the same "common" role (SSH hardening, NTP sync) to every server.
 
 #### Example: Using a Role in a Playbook
+
 Once a role is created, your playbook becomes significantly cleaner:
 
 ```yaml
