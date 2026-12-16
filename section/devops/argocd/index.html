@@ -3504,7 +3504,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Introduction
+    🟢 Introduction
   
 
     
@@ -3663,7 +3663,35 @@
   <span class="md-ellipsis">
     
   
-    🔴 GitHub Workflows
+    🟢 GitHub Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github-precommit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🟢 GitHub precommit
   
 
     
@@ -3691,7 +3719,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Workflow Security
+    🟢 Workflow Security
   
 
     
@@ -3822,7 +3850,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Infrastructure as Code
+    🟢 Infrastructure as Code
   
 
     
@@ -3838,7 +3866,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    🔴 Infrastructure as Code
+    🟢 Infrastructure as Code
   
 
           </label>
@@ -3858,7 +3886,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Overview
+    🟢 Overview
   
 
     
@@ -3886,7 +3914,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Provisioning with Terraform
+    🟢 Provisioning with Terraform
   
 
     
@@ -3914,7 +3942,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Configuration with Ansible
+    🟢 Configuration with Ansible
   
 
     
@@ -3942,7 +3970,7 @@
   <span class="md-ellipsis">
     
   
-    🔴 Puppet
+    🟢 Puppet
   
 
     
@@ -4106,17 +4134,6 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#learning-objectives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Learning Objectives
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
@@ -7400,17 +7417,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#learning-objectives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Learning Objectives
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7580,13 +7586,17 @@
 
 
 <h1 id="argocd-declarative-gitops-for-kubernetes">ArgoCD: Declarative GitOps for Kubernetes<a class="headerlink" href="#argocd-declarative-gitops-for-kubernetes" title="Permanent link">¶</a></h1>
-<h2 id="learning-objectives">Learning Objectives<a class="headerlink" href="#learning-objectives" title="Permanent link">¶</a></h2>
-<p>By the end of this chapter, participants will be able to:
-- Explain the difference between "Push-based" and "Pull-based" CD.
-- Describe the ArgoCD architecture and its role in a GitOps pipeline.
-- Configure ArgoCD Applications to synchronize Kubernetes clusters with Git repositories.
-- Implement automated synchronization and self-healing strategies.
-- Manage multi-cluster and multi-tenant deployments using ArgoCD Projects and ApplicationSets.</p>
+<div class="admonition info">
+<p class="admonition-title">Learning Objectives</p>
+<p>By the end of this chapter, participants will be able to:</p>
+<ul>
+<li>Explain the difference between "Push-based" and "Pull-based" CD.</li>
+<li>Describe the ArgoCD architecture and its role in a GitOps pipeline.</li>
+<li>Configure ArgoCD Applications to synchronize Kubernetes clusters with Git repositories.</li>
+<li>Implement automated synchronization and self-healing strategies.</li>
+<li>Manage multi-cluster and multi-tenant deployments using ArgoCD Projects and ApplicationSets.</li>
+</ul>
+</div>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">¶</a></h2>
 <p>While traditional CI/CD tools (like Jenkins or GitHub Actions) typically <strong>push</strong> changes to a cluster via <code>kubectl apply</code> or Helm, ArgoCD implements a <strong>pull-based</strong> model. </p>
 <p>In a pull-based GitOps workflow, a controller runs <em>inside</em> the Kubernetes cluster. It continuously monitors a Git repository (the "Source of Truth") and compares the desired state defined there with the live state of the cluster. If a discrepancy (drift) is detected, ArgoCD can automatically synchronize the cluster to match the Git repository.</p>
@@ -7596,15 +7606,19 @@
 </div>
 <h2 id="core-concepts">Core Concepts<a class="headerlink" href="#core-concepts" title="Permanent link">¶</a></h2>
 <h3 id="1-the-gitops-control-loop">1. The GitOps Control Loop<a class="headerlink" href="#1-the-gitops-control-loop" title="Permanent link">¶</a></h3>
-<p>ArgoCD operates on a continuous reconciliation loop:
-1. <strong>Monitor</strong>: Watch the Git repository for commits.
-2. <strong>Compare</strong>: Diff the desired state (Git) against the live state (K8s).
-3. <strong>Sync</strong>: Update the cluster to match Git (either manually or automatically).</p>
+<p>ArgoCD operates on a continuous reconciliation loop:</p>
+<ol>
+<li><strong>Monitor</strong>: Watch the Git repository for commits.</li>
+<li><strong>Compare</strong>: Diff the desired state (Git) against the live state (K8s).</li>
+<li><strong>Sync</strong>: Update the cluster to match Git (either manually or automatically).</li>
+</ol>
 <h3 id="2-applications">2. Applications<a class="headerlink" href="#2-applications" title="Permanent link">¶</a></h3>
-<p>The <code>Application</code> is the primary resource in ArgoCD. It defines:
-- <strong>Source</strong>: The Git repository, path, and target revision (branch/tag).
-- <strong>Destination</strong>: The target Kubernetes cluster and namespace.
-- <strong>Sync Policy</strong>: How the application should be updated (Manual vs. Automatic).</p>
+<p>The <code>Application</code> is the primary resource in ArgoCD. It defines:</p>
+<ul>
+<li><strong>Source</strong>: The Git repository, path, and target revision (branch/tag).</li>
+<li><strong>Destination</strong>: The target Kubernetes cluster and namespace.</li>
+<li><strong>Sync Policy</strong>: How the application should be updated (Manual vs. Automatic).</li>
+</ul>
 <h3 id="3-sync-policies">3. Sync Policies<a class="headerlink" href="#3-sync-policies" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Automated Sync</strong>: ArgoCD automatically applies changes as soon as they land in Git.</li>
@@ -7612,17 +7626,20 @@
 <li><strong>Self-Heal</strong>: If a user manually edits a resource in the cluster (drift), ArgoCD immediately reverts it to the state defined in Git.</li>
 </ul>
 <h3 id="4-projects-and-multi-tenancy">4. Projects and Multi-tenancy<a class="headerlink" href="#4-projects-and-multi-tenancy" title="Permanent link">¶</a></h3>
-<p>ArgoCD <strong>Projects</strong> (<code>AppProject</code>) provide a logical grouping of applications. They allow administrators to:
-- Restrict which Git repositories can be used.
-- Limit which clusters and namespaces an application can deploy to.
-- Define RBAC roles for different teams.</p>
+<p>ArgoCD <strong>Projects</strong> (<code>AppProject</code>) provide a logical grouping of applications. 
+They allow administrators to:</p>
+<ul>
+<li>Restrict which Git repositories can be used.</li>
+<li>Limit which clusters and namespaces an application can deploy to.</li>
+<li>Define RBAC roles for different teams.</li>
+</ul>
 <h3 id="5-applicationsets">5. ApplicationSets<a class="headerlink" href="#5-applicationsets" title="Permanent link">¶</a></h3>
 <p>For managing dozens or hundreds of clusters, <strong>ApplicationSets</strong> allow you to template applications. For example, you can define one ApplicationSet that automatically deploys a "Monitoring" stack to every cluster registered in your inventory.</p>
 <h2 id="implementation-workflow">Implementation Workflow<a class="headerlink" href="#implementation-workflow" title="Permanent link">¶</a></h2>
 <h3 id="step-1-define-the-desired-state">Step 1: Define the Desired State<a class="headerlink" href="#step-1-define-the-desired-state" title="Permanent link">¶</a></h3>
 <p>Place your Kubernetes manifests (YAML), Helm charts, or Kustomize overlays in a Git repository.
-Example structure:
-</p><div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>infra-repo/
+Example structure:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>infra-repo/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  ├── clusters/
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  │   ├── production/
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  │   │   └── guestbook-app.yaml
@@ -7632,8 +7649,8 @@ Example structure:
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      └── deployment.yaml
 </span></code></pre></div>
 <h3 id="step-2-create-the-argocd-application">Step 2: Create the ArgoCD Application<a class="headerlink" href="#step-2-create-the-argocd-application" title="Permanent link">¶</a></h3>
-<p>You can create an application via the UI, CLI, or as a YAML manifest:
-</p><div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">argoproj.io/v1alpha1</span>
+<p>You can create an application via the UI, CLI, or as a YAML manifest:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">argoproj.io/v1alpha1</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Application</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nt">metadata</span><span class="p">:</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">guestbook</span>
